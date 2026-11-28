@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Site.Title }} — Raft consensus for Go, with no cgo</title>
+<meta name="description" content="go-raftkit — a pure-Go (CGO=0) Raft consensus kit: durable bbolt stores, TCP/TLS transport, dynamic membership and snapshot catch-up.">
+{{/* ⛔ This meta is what the deploy VERIFIES: it fetches the live URL and
+     fails unless the generator is Hugo, so a Pages source left on a branch
+     (Jekyll rendering README.md) cannot pass for this site. */}}
+{{ hugo.Generator }}
+{{ partial "styles.html" . }}
+</head>
+<body class="lm">
+  <header class="nav"><div class="wrap">
+    <a class="brand" href="/">go-raftkit</a>
+    <nav><a href="#repos">Repositories</a></nav>
+    {{ partial "theme-toggle.html" . }}
+  </div></header>
+  {{ partial "fork-ribbon.html" "https://github.com/go-raftkit" }}
+
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1 class="head">Raft consensus for Go,<br><span class="accent">in pure Go.</span></h1>
+      <p class="sub">go-raftkit holds <b>raftkit</b>, a Raft consensus kit with durable <b>bbolt</b> stores, a <b>TCP/TLS</b> transport, and dynamic membership with snapshot catch-up.</p>
+      {{ partial "cta.html" . }}
+      <div class="trust"><span><b>{{ len .Site.Params.repos }}</b> repository</span><span>pure Go, <b>CGO=0</b></span><span>installed with <b>go get</b></span></div>
+    </div>
+    <div class="term">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">raftkit</span></div>
+<pre>$ go get github.com/go-raftkit/raftkit</pre>
+    </div>
+  </div></div>
+
+  <section id="repos"><div class="wrap">
+    <span class="eyebrow">The organisation</span>
+    <h2>Repositories</h2>
+    <div class="grid">
+      {{ range .Site.Params.repos }}
+      <article class="card">
+        <h3><a href="{{ .url }}">{{ .name }}</a> <span class="tag {{ .status }}">{{ if .label }}{{ .label }}{{ else }}{{ .status }}{{ end }}</span></h3>
+        <p>{{ .blurb | markdownify }}</p>
+      </article>
+      {{ end }}
+    </div>
+  </div></section>
+
+  <section id="eco" style="padding-top:6px"><div class="wrap">
+    <div class="band">
+      <h2>Use it.</h2>
+      <p>raftkit is a Go module: <code>go get github.com/go-raftkit/raftkit</code>.</p>
+      <a class="btn btn-ghost" href="https://github.com/go-raftkit">{{ partial "icons/github.html" . }}The organisation on GitHub →</a>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap"><span>© the go-raftkit authors</span>{{ partial "kit-version.html" . }}{{ if not (partial "mantra-on.html" .) }}{{ if not (partial "mantra-on.html" $) }}<span>Pure Go</span>{{ end }}{{ end }}</div></footer>
+</body>
+</html>
