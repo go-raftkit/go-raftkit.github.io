@@ -1,0 +1,34 @@
+# Are the version numbers this landing states still the latest releases?
+# (Same caller as go-fleettools/go-fleettools.github.io's labels workflow.)
+#
+# ⛔ NOT SCHEDULED YET, ON PURPOSE. raftkit has no release tag, so the card says
+# "no tag" and `tagcells` reads 0 cells; it exits 2 on a page with no cell
+# ("a page with no cells is not an up-to-date page"), so a daily schedule would
+# be red every day from the first run for a reason nothing here can fix. Until
+# a tag exists this runs by hand only (workflow_dispatch), where a red result
+# would be a deliberate question.
+#
+# When raftkit publishes its first vX.Y.Z tag:
+#   1. run `tagcells --org go-raftkit --write hugo.toml` on a branch, which
+#      rewrites the card's label;
+#   2. uncomment the schedule below and the `with:` block (min-cells = the
+#      number of cards that carry a version, so a vanished claim is noticed).
+#
+# ⛔ NO `push` AND NO `pull_request`: a change trigger would paint a
+# contributor's branch red for somebody else's release. It needs no secret:
+# `tagcells` resolves releases with `git ls-remote --tags`.
+name: labels
+
+on:
+  # schedule:
+  #   - cron: "37 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  current:
+    uses: go-fleettools/fleettools/.github/workflows/labels-current.yml@main
+    # with:
+    #   min-cells: 1
